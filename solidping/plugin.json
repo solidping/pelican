@@ -2,7 +2,7 @@
     "id": "solidping",
     "name": "SolidPing",
     "author": "fclairamb",
-    "version": "1.0.0",
+    "version": "0.1.0",
     "description": "Monitor the servers of this panel with SolidPing",
     "category": "plugin",
     "url": null,
