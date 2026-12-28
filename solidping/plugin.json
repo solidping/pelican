@@ -9,7 +9,9 @@
     "update_url": null,
     "namespace": "SolidPing\\Pelican",
     "class": "SolidPingPlugin",
-    "panels": ["admin"],
+    "panels": [
+        "admin"
+    ],
     "panel_version": "^1.0.1",
     "api_version": 1
 }
