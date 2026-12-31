@@ -19,6 +19,9 @@ eggs and state. The key has the rights of the administrator who pressed
 Connect: use a dedicated administrator for it, and restrict the key to the
 address of your SolidPing server if it has a fixed one.
 
+**The panel itself checks for updates** of the plugin on Pelican's hub, at
+`https://pelican.dev/plugins/solidping/update.json`. SolidPing is not involved.
+
 ## What it does
 
 Monitor the servers of your [Pelican](https://pelican.dev) panel with

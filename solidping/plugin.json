@@ -5,8 +5,8 @@
     "version": "0.1.0",
     "description": "Monitor the servers of this panel with SolidPing",
     "category": "plugin",
-    "url": null,
-    "update_url": null,
+    "url": "https://docs.solidping.io/features/pelican",
+    "update_url": "https://pelican.dev/plugins/solidping/update.json",
     "namespace": "SolidPing\\Pelican",
     "class": "SolidPingPlugin",
     "panels": [

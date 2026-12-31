@@ -14,6 +14,8 @@ The user guide is `web/docs/docs/features/pelican.md` in `../solidping`: keep it
 - An unreachable SolidPing never blocks an installation or a deletion in the panel: those calls are queued.
 - No telemetry. Every remote call is listed under "Remote services" in `solidping/README.md`.
 - The access token is never shown again, never logged.
+- The `hub` branch is what Pelican's plugin hub reads: each commit there becomes a public version.
+  Only the release workflow writes to it.
 - Own semver, not SolidPing's, by release-please: never set `version` in `plugin.json` by hand.
 - Before a push: Pint and PHPUnit, inside a checkout of the Pelican version pinned in `ci.yml`.
 - Never name a real company: use `acme`. PR titles are conventional commits.
