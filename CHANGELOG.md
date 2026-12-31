@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.1](https://github.com/solidping/pelican/compare/v0.1.0...v0.1.1) (2026-12-31)
+
+
+### Bug Fixes
+
+* take updates from Pelican's plugin hub ([#6](https://github.com/solidping/pelican/issues/6)) ([a14f996](https://github.com/solidping/pelican/commit/a14f996eeab77bc3b888c7644f7151098dd75ff3))
+
 ## 0.1.0 (2026-12-28)
 
 
