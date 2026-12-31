@@ -1,7 +1,8 @@
 # release-please keeps a `chore(release): vX.Y.Z` pull request up to date with
 # the changelog of what was merged since the last release. Merging that PR tags
 # the version and creates the GitHub release, and the `zip` job attaches the
-# installable plugin to it.
+# installable plugin to it, then updates the `hub` branch, which Pelican's plugin
+# hub reads.
 #
 # Secrets:
 #   CI_PAT   token release-please acts with, so that the release PR gets a CI
@@ -53,3 +54,11 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.release-please.outputs.tag_name }}
         run: gh release upload "$TAG" "$(scripts/build.sh "$RUNNER_TEMP/pelican")" --clobber
+
+      - name: Publish the plugin to the hub branch
+        env:
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: 41898282+github-actions[bot]@users.noreply.github.com
+        run: scripts/publish-hub.sh "$RUNNER_TEMP"/pelican/solidping-*.zip

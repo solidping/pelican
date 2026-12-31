@@ -28,6 +28,10 @@ vendor/bin/phpunit --bootstrap plugins/solidping/tests/bootstrap.php plugins/sol
 
 `scripts/build.sh` makes `dist/solidping-<version>.zip` (needs `jq` and `zip`).
 
+[Pelican's plugin hub](https://pelican.dev/plugins) reads the `hub` branch, which holds only the
+released plugin, at its root. The release workflow updates it (`scripts/publish-hub.sh`): never
+commit to it by hand.
+
 ## License
 
 AGPL-3.0, see [LICENSE](LICENSE).
