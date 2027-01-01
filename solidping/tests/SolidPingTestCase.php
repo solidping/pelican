@@ -122,7 +122,7 @@ abstract class SolidPingTestCase extends IntegrationTestCase
 
     protected function keys(): int
     {
-        return ApiKey::query()->where('user_id', $this->admin->id)->count();
+        return ApiKey::query()->count();
     }
 
     protected function env(): string

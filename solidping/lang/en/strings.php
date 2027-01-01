@@ -26,7 +26,8 @@ return [
         'not_configured' => 'Set the organization and the access token in the plugin settings, under Plugins.',
         'check' => 'Check of this panel',
         'open' => 'Open in SolidPing',
-        'before_connect' => 'Connect creates a key of the Client API with your rights as an administrator, stores it in SolidPing, and lets SolidPing call this panel (:panel) to read its servers.',
+        'before_connect' => 'Connect creates an account in this panel that can only view servers, and gives SolidPing an API key of that account. With it, SolidPing calls this panel (:panel) to read the list of the servers and their state. The key is read only: it cannot start, stop, change or delete a server, nor read its files. It does not have your rights as an administrator.',
+        'writable_key' => 'SolidPing still holds a key made by an older version of this plugin, with the rights of an administrator: it can read and write. Press Connect to replace it with a read-only key and delete it.',
         'private_note' => 'A private location is set: servers are suggested in SolidPing, not created automatically.',
     ],
 
@@ -56,6 +57,7 @@ return [
         'not_admin' => 'The access token does not have the admin role on this organization.',
         'not_found' => 'SolidPing did not find it.',
         'error' => 'SolidPing answered with an error: :detail',
+        'account_has_servers' => 'The account ":account" owns a server or is a user of one, so its key could change it. Remove it from these servers first.',
         'foreign_check' => 'A check named ":slug" already exists and this plugin did not create it. Rename or delete it in SolidPing.',
     ],
 ];
