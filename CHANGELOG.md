@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/solidping/pelican/compare/v0.1.1...v0.1.2) (2027-01-01)
+
+
+### Bug Fixes
+
+* give SolidPing a read-only key ([#9](https://github.com/solidping/pelican/issues/9)) ([7ba8649](https://github.com/solidping/pelican/commit/7ba86490a8bb642cdf90d615cff0b73975379086))
+
 ## [0.1.1](https://github.com/solidping/pelican/compare/v0.1.0...v0.1.1) (2026-12-31)
 
 
