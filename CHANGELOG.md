@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/solidping/pelican/compare/v0.1.1...v0.1.2) (2027-01-01)
+
+
+### Bug Fixes
+
+* **Connect** now gives SolidPing a read-only key: it belongs to a dedicated `solidping` account that can only view servers, never to an administrator. If you connected with v0.1.1 or earlier, press **Connect** again: SolidPing switches to the read-only key, and the old one, which could also write, is deleted ([#9](https://github.com/solidping/pelican/issues/9)) ([7ba8649](https://github.com/solidping/pelican/commit/7ba86490a8bb642cdf90d615cff0b73975379086))
+
 ## [0.1.1](https://github.com/solidping/pelican/compare/v0.1.0...v0.1.1) (2026-12-31)
 
 
