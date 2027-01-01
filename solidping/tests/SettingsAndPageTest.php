@@ -176,7 +176,9 @@ class SettingsAndPageTest extends SolidPingTestCase
             ->callAction('test');
         $this->assertStringContainsString(trans('solidping::strings.notifications.test_ok'), $this->notifications());
 
-        $page->callAction('connect');
+        $page->callAction('connect')
+            ->assertDontSee(trans('solidping::strings.page.not_connected'))
+            ->assertSeeHtml(self::BASE . '/d/orgs/acme/checks/chk-1');
         $this->assertSame('chk-1', config('solidping.check_uid'));
 
         Livewire::test(SolidPing::class)

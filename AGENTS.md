@@ -13,6 +13,8 @@ The user guide is `web/docs/docs/features/pelican.md` in `../solidping`: keep it
 - The folder `solidping/` is what ships, and its name must equal the plugin id in `plugin.json`.
 - An unreachable SolidPing never blocks an installation or a deletion in the panel: those calls are queued.
 - No telemetry. Every remote call is listed under "Remote services" in `solidping/README.md`.
+- The key SolidPing gets can only read: it belongs to the account of `ReadOnlyAccount`, never to the
+  administrator. No application key either: its read permissions show passwords and daemon tokens.
 - The access token is never shown again, never logged.
 - The `hub` branch is what Pelican's plugin hub reads: each commit there becomes a public version.
   Only the release workflow writes to it.

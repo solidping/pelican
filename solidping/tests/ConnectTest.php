@@ -7,6 +7,7 @@ use Illuminate\Http\Client\Factory;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Http;
 use SolidPing\Pelican\Services\Connection;
+use SolidPing\Pelican\Services\ReadOnlyAccount;
 use SolidPing\Pelican\Services\SolidPingException;
 
 class ConnectTest extends SolidPingTestCase
@@ -19,7 +20,8 @@ class ConnectTest extends SolidPingTestCase
         (new Connection())->connect($this->admin);
 
         $this->assertSame(1, $this->keys());
-        $key = ApiKey::query()->where('user_id', $this->admin->id)->sole();
+        $key = ApiKey::query()->sole();
+        $this->assertTrue($key->user->is((new ReadOnlyAccount())->find()), 'never a key of the administrator');
         $this->assertSame('SolidPing', $key->memo);
         $this->assertSame(ApiKey::TYPE_ACCOUNT, $key->key_type);
 
