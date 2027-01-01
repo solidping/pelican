@@ -42,26 +42,33 @@ class SolidPing extends Page
     public function content(Schema $schema): Schema
     {
         $settings = new Settings();
+        // Closures: Connect changes what the page shows after the schema is built.
 
         return $schema->components([
             Section::make(trans('solidping::strings.page.state'))->schema([
                 TextEntry::make('state')
                     ->hiddenLabel()
                     ->badge()
-                    ->color($settings->isConnected() ? 'success' : 'gray')
-                    ->state(trans('solidping::strings.page.' . ($settings->isConnected() ? 'connected' : 'not_connected')))
+                    ->color(fn () => $settings->isConnected() ? 'success' : 'gray')
+                    ->state(fn () => trans('solidping::strings.page.' . ($settings->isConnected() ? 'connected' : 'not_connected')))
                     ->extraAttributes(['data-testid' => 'solidping-state']),
                 TextEntry::make('check')
                     ->label(trans('solidping::strings.page.check'))
                     ->state(trans('solidping::strings.page.open'))
-                    ->url((new Connection())->checkUrl(), shouldOpenInNewTab: true)
+                    ->url(fn () => (new Connection())->checkUrl(), shouldOpenInNewTab: true)
                     ->color('primary')
-                    ->visible($settings->isConnected())
+                    ->visible(fn () => $settings->isConnected())
                     ->extraAttributes(['data-testid' => 'solidping-check-link']),
                 TextEntry::make('setup')
                     ->hiddenLabel()
                     ->state(trans('solidping::strings.page.not_configured'))
                     ->visible(!$settings->isConfigured()),
+                TextEntry::make('writable')
+                    ->hiddenLabel()
+                    ->color('danger')
+                    ->state(trans('solidping::strings.page.writable_key'))
+                    ->visible(fn () => (new Connection())->keyCanWrite())
+                    ->extraAttributes(['data-testid' => 'solidping-writable-key']),
                 TextEntry::make('before')
                     ->hiddenLabel()
                     ->state(trans('solidping::strings.page.before_connect', ['panel' => config('app.url')]))

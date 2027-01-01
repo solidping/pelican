@@ -26,29 +26,32 @@ class Connection
     }
 
     /**
-     * Creates or updates the check of the panel with a Client API key of
-     * $user. A key the plugin created earlier is used again.
+     * Creates or updates the check of the panel with a Client API key of the
+     * read-only account. A key of it the plugin created earlier is used again.
+     * $actor is the administrator who asked, for the activity log.
      */
-    public function connect(User $user): void
+    public function connect(User $actor): void
     {
         $client = SolidPingClient::fromConfig();
         // Before any key exists: what cannot be stored must not be created.
         $this->settings->assertWritable();
         $client->testConnection();
 
+        $account = (new ReadOnlyAccount())->ensure();
         $previous = $this->pluginKey();
-        $plain = $previous ? $this->plainKey($previous) : null;
+        // Up to v0.1.1 the key was the administrator's, so it could write: never use it again.
+        $plain = $previous?->user_id === $account->id ? $this->plainKey($previous) : null;
         $created = null;
 
         if ($plain === null) {
-            $token = $user->createToken(self::KEY_MEMO, null);
+            $token = $account->createToken(self::KEY_MEMO, null);
             $created = $token->accessToken;
             // plainTextToken is only the secret half: the key starts with its identifier.
             $plain = $created->identifier . $token->plainTextToken;
 
             Activity::event('user:api-key.create')
-                ->actor($user)
-                ->subject($user)
+                ->actor($actor)
+                ->subject($account)
                 ->subject($created)
                 ->property('identifier', $created->identifier)
                 ->log();
@@ -64,7 +67,7 @@ class Connection
             ]);
         } catch (Throwable $exception) {
             if ($created) {
-                $this->deleteKey($created, $user);
+                $this->deleteKey($created, $actor);
             }
 
             throw $exception;
@@ -72,7 +75,7 @@ class Connection
 
         // Only the key this plugin created before, never another one.
         if ($created && $previous) {
-            $this->deleteKey($previous, $user);
+            $this->deleteKey($previous, $actor);
         }
     }
 
@@ -105,6 +108,14 @@ class Connection
                 }
             }
         }
+    }
+
+    /** Whether SolidPing still holds a key of an administrator, from v0.1.1 or earlier. */
+    public function keyCanWrite(): bool
+    {
+        $key = $this->pluginKey();
+
+        return $key !== null && $key->user_id !== (new ReadOnlyAccount())->find()?->id;
     }
 
     public function checkUrl(): ?string
@@ -209,7 +220,7 @@ class Connection
 
         Activity::event('user:api-key.delete')
             ->actor($actor)
-            ->subject($actor)
+            ->subject($key->user ?? $actor)
             ->property('identifier', $key->identifier)
             ->log();
     }
